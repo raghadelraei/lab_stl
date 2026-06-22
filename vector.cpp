@@ -22,30 +22,33 @@ int main() {
         case 1:
             cout << "Item: ";
               getline(cin, item);
-            // TODO 1 : add item to back
+                cart.push_back(item);
             break;
         case 2:
             cout << "Item: ";
             getline(cin, item);
-            // TODO 2 : add item to front using insert
+                 cart.insert(cart.begin(), item);
             break;
         case 3:
-            // TODO 3 : Remove safely only if not empty
+                if(!cart.empty()){
+                  cart.pop_back();
+                };
             break;
         case 4:
-            // TODO 4 : remove first item using erase
+                if (!cart.empty()) {
+        cart.erase(cart.begin());
+    }
             break;
         case 5:
             cout << "Position: ";
               cin >> pos;
-            // TODO 5 : remove item at position using iterators
+                        cart.erase(cart.begin() + pos);
             break;
         case 6:
-            // TODO 6 : display all items using iterators
+                for (auto it = cart.begin(); it != cart.end(); it++) {
+                    cout << *it << " ";
+                }
             break;
         }
     } while (choice != 7);
     return 0;
-}
-
-
